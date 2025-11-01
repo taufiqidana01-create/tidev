@@ -1,0 +1,279 @@
+<script type="text/javascript">
+
+	atOptions = {
+
+		'key' : '6572611772fdb5f883256ceb7b60150b',
+
+		'format' : 'iframe',
+
+		'height' : 60,
+
+		'width' : 468,
+
+		'params' : {}
+
+	};
+
+</script>
+
+<script type="text/javascript" src="//lightenslush.com/6572611772fdb5f883256ceb7b60150b/invoke.js"></script>
+
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDN STREAM</title>
+
+<!-- Video.js CSS -->
+<link href="https://vjs.zencdn.net/8.3.0/video-js.css" rel="stylesheet" />
+
+<style>
+  body {
+    background: #0e0e0e;
+    color: #fff;
+    font-family: "Segoe UI", Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  h2 {
+    margin-top: 25px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  .player-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 20px auto 10px;
+    border: 2px solid #1c1c1c;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.7);
+  }
+
+  video {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* === Area Kontrol === */
+  .controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    background: #141414;
+    padding: 12px 15px;
+    border-top: 1px solid #222;
+  }
+
+  /* === Dropdown Channel === */
+  .channel-select {
+    position: relative;
+    display: inline-block;
+    width: 200px;
+  }
+
+  .channel-select select {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 14px;
+    background-color: #1a1a1a;
+    color: #fff;
+    border: 1px solid #333;
+    border-radius: 8px;
+    appearance: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .channel-select select:focus {
+    outline: none;
+    border-color: #555;
+    background-color: #1f1f1f;
+  }
+
+  .channel-select select:hover {
+    background-color: #222;
+  }
+
+  .channel-select::after {
+    content: "🌐";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    pointer-events: none;
+    font-size: 12px;
+  }
+
+  select option {
+    background-color: #1a1a1a;
+    color: #fff;
+  }
+
+  /* === Tombol === */
+  .button-group {
+    display: flex;
+    gap: 10px;
+  }
+
+  button {
+    padding: 9px 14px;
+    font-size: 14px;
+    background: #1e1e1e;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  button:hover {
+    background: #2a2a2a;
+  }
+
+  button:active {
+    transform: scale(0.96);
+  }
+
+  /* === Tombol Donate === */
+  .donate-btn {
+    background: linear-gradient(135deg, #ff9800, #ff5722);
+    border: none;
+    color: #fff;
+    font-weight: bold;
+    padding: 9px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .donate-btn:hover {
+    background: linear-gradient(135deg, #ffb74d, #ff7043);
+    transform: scale(1.05);
+  }
+
+  footer {
+    color: #666;
+    font-size: 13px;
+    margin: 25px 0;
+  }
+
+  @media (max-width: 600px) {
+    .controls {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .button-group {
+      justify-content: center;
+    }
+
+    .channel-select {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h2></h2>
+
+<div class="player-container">
+  <video id="videoPlayer" class="video-js vjs-default-skin" controls preload="auto" muted playsinline></video>
+
+  <div class="controls">
+    <div class="channel-select">
+      <select id="channelSelect">
+        <option value="http://rahali44.xyz/live/8YXRCDA/A415XUB/18111.m3u8">Channel 1</option>
+        <option value="http://rahali44.xyz/live/8YXRCDA/A415XUB/986994.m3u8">Channel 2</option>
+        <option value="https://mo3ad.xyz:443/live/mo3ad626/mo3ad626/501.m3u8">Channel 3</option>
+      </select>
+    </div>
+
+    <div class="button-group">
+      <button id="refreshBtn">🔄 Refresh</button>
+      <button class="donate-btn" id="donateBtn">❤️ Donate</button>
+    </div>
+  </div>
+</div>
+
+<footer>© 2025 IDN STREAM</footer>
+
+<!-- Video.js JS -->
+<script src="https://vjs.zencdn.net/8.3.0/video.min.js"></script>
+
+<script>
+  const player = videojs('videoPlayer', {
+    autoplay: true,
+    muted: true,
+    controls: true,
+    preload: 'auto',
+    fluid: true
+  });
+
+  const channelSelect = document.getElementById('channelSelect');
+  const refreshBtn = document.getElementById('refreshBtn');
+  const donateBtn = document.getElementById('donateBtn');
+
+  // Ganti channel
+  function loadChannel(url) {
+    player.src({ src: url, type: 'application/x-mpegURL' });
+    player.muted(true);
+    player.play().catch(err => console.log('Autoplay diblokir:', err));
+  }
+
+  // Saat dropdown diubah
+  channelSelect.addEventListener('change', (e) => {
+    loadChannel(e.target.value);
+  });
+
+  // Tombol Refresh (refresh browser)
+  refreshBtn.addEventListener('click', () => {
+    window.location.reload();
+  });
+
+  // Tombol Donate
+  donateBtn.addEventListener('click', () => {
+    window.open('https://sociabuzz.com/idnstream/tribe', '_blank'); // 🪙 link donasi
+  });
+
+  // Autoplay channel pertama
+  window.addEventListener('load', () => {
+    loadChannel(channelSelect.value);
+  });
+
+</script>
+
+</body>
+</html>
+
+
+<script type="text/javascript">
+
+	atOptions = {
+
+		'key' : '6572611772fdb5f883256ceb7b60150b',
+
+		'format' : 'iframe',
+
+		'height' : 60,
+
+		'width' : 468,
+
+		'params' : {}
+
+	};
+
+</script>
+
+<script type="text/javascript" src="//lightenslush.com/6572611772fdb5f883256ceb7b60150b/invoke.js"></script>
